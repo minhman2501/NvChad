@@ -48,14 +48,7 @@ return {
         },
 
         -- 3. ESLint Formatting (Fallback)
-        require("none-ls.formatting.eslint_d").with {
-          condition = function(utils)
-            local has_prettier = utils.root_has_file(PRETTIER_CONFIGS)
-            local has_eslint = utils.root_has_file(ESLINT_CONFIGS)
-            return has_eslint and not has_prettier
-          end,
-        },
-
+        require "none-ls.formatting.eslint_d",
         b.formatting.stylua,
       },
 

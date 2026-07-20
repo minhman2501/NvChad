@@ -1,8 +1,10 @@
-local agent_name = "copilot"
+local agent_name = "codex"
 
 return {
   "folke/sidekick.nvim",
-  opts = {},
+  opts = {
+    nes = { enabled = false },
+  },
   keys = {
     {
       "<leader>af",
@@ -10,7 +12,7 @@ return {
         require("sidekick.cli").focus { name = agent_name }
       end,
       desc = "Sidekick Focus",
-      mode = { "n", "t", "i", "x" },
+      mode = { "n" },
     },
     {
       "<leader>ac",
@@ -35,11 +37,18 @@ return {
       desc = "Sidekick Send Selection",
     },
     {
+      "<leader>at",
+      function()
+        require("sidekick.cli").send { name = agent_name, msg = "{file}" }
+      end,
+      desc = "Sidekick Send File",
+    },
+    {
       "<leader>ap",
       function()
         require("sidekick.cli").prompt()
       end,
-      mode = { "n", "x" },
+      mode = { "n" },
       desc = "Sidekick Select Prompt",
     },
   },

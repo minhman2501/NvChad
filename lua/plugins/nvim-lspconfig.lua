@@ -13,7 +13,6 @@ return {
       "cssls",
       "pyright",
       "djlsp",
-      "copilot",
     }
     -- Enable all servers
     vim.lsp.enable(servers)
