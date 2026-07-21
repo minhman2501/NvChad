@@ -39,17 +39,6 @@ return {
         },
       },
 
-      -- Vue support (same idea as before)
-      init_options = {
-        plugins = {
-          {
-            name = "@vue/typescript-plugin",
-            location = "/usr/local/lib/node_modules/@vue/typescript-plugin",
-            languages = { "typescript", "javascript" }, -- 🔥 include js too
-          },
-        },
-      },
-
       filetypes = {
         "javascript",
         "typescript",

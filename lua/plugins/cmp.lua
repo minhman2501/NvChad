@@ -12,7 +12,13 @@ return {
         -- snippet plugin
         "L3MON4D3/LuaSnip",
         dependencies = "rafamadriz/friendly-snippets",
-        opts = { history = true, updateevents = "TextChanged,TextChangedI" },
+        opts = {
+          keep_roots = true,
+          link_roots = true,
+          link_children = true,
+          exit_roots = false,
+          update_events = { "TextChanged", "TextChangedI" },
+        },
         config = function(_, opts)
           require "nvchad.configs.luasnip"
           require("luasnip").config.set_config(opts)
@@ -20,12 +26,14 @@ return {
       },
     },
     version = "1.*",
+    config = function(_, opts)
+      dofile(vim.g.base46_cache .. "blink")
+      require("blink.cmp").setup(opts)
+    end,
     opts = {
       snippets = { preset = "luasnip" },
 
       appearance = {
-        -- Link to NvChad's existing Cmp highlight groups
-        use_nvim_cmp_as_default = true,
         nerd_font_variant = "mono",
       },
 
@@ -46,7 +54,7 @@ return {
                   return ctx.kind_icon .. ctx.icon_gap
                 end,
                 highlight = function(ctx)
-                  return "BlinkCmpKind" .. ctx.kind
+                  return { { group = "BlinkCmpKind" .. ctx.kind, priority = 20000 } }
                 end,
               },
               source_name = {

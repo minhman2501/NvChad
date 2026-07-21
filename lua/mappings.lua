@@ -53,8 +53,8 @@ local mappings = {
     --Open Mason
     ["<leader>lm"] = { "<cmd>Mason<cr>", "Open Mason" },
 
-    --Open LspInfo
-    ["<leader>li"] = { "<cmd>LspInfo<cr>", "Open Language Server Info" },
+    -- Open LSP status
+    ["<leader>li"] = { "<cmd>checkhealth vim.lsp<cr>", "Open Language Server Info" },
 
     -- fzf-lua (Replacing Telescope)
     ["<leader>ff"] = { "<cmd>FzfLua files<CR>", "Find files (fzf)" },
@@ -65,9 +65,19 @@ local mappings = {
     ["<leader>fz"] = { "<cmd>FzfLua lgrep_curbuf<CR>", "Find in current buffer (fzf)" },
     ["<leader>cm"] = { "<cmd>FzfLua git_commits<CR>", "Git commits (fzf)" },
 
-    -- Flyer (Replacing NvimTree)
-    ["<leader>e"] = { "<cmd>lua require('fyler').open({ kind = 'float' })<CR>", "Toggle Fyler Float" },
-    ["<C-n>"] = { "<cmd>lua require('fyler').open({ kind = 'float' })<CR>", "Toggle Fyler Float" },
+    -- Fyler
+    ["<leader>e"] = {
+      function()
+        require("fyler").toggle()
+      end,
+      "Toggle Fyler",
+    },
+    ["<C-n>"] = {
+      function()
+        require("fyler").toggle()
+      end,
+      "Toggle Fyler",
+    },
   },
 }
 
