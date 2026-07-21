@@ -4,6 +4,17 @@ return {
     local base = require "nvchad.configs.lspconfig"
     local capabilities = require("blink.cmp").get_lsp_capabilities()
 
+    local function on_attach(client, bufnr)
+      base.on_attach(client, bufnr)
+
+      vim.keymap.set("n", "K", function()
+        vim.lsp.buf.hover {
+          border = "rounded",
+          anchor_bias = "above",
+        }
+      end, { buffer = bufnr, desc = "LSP hover documentation" })
+    end
+
     local servers = {
       "lua_ls",
       "vtsls",
@@ -14,12 +25,9 @@ return {
       "pyright",
       "djlsp",
     }
-    -- Enable all servers
-    vim.lsp.enable(servers)
-
     -- Global config
     vim.lsp.config("*", {
-      on_attach = base.on_attach,
+      on_attach = on_attach,
       on_init = base.on_init,
       capabilities = capabilities,
     })
@@ -57,5 +65,7 @@ return {
         },
       },
     })
+
+    vim.lsp.enable(servers)
   end,
 }
