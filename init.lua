@@ -35,6 +35,12 @@ require "mappings"
 require "snippets"
 require "nvchad.autocmds"
 
+-- NvChad's TSInstallAll uses the Tree-sitter API for Neovim 0.12.
+vim.api.nvim_create_user_command("TSInstallAll", function()
+  local configs = require "nvim-treesitter.configs"
+  require("nvim-treesitter.install").ensure_installed(configs.get_ensure_installed_parsers())
+end, {})
+
 vim.schedule(function()
   require "mappings"
 end)

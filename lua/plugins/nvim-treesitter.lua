@@ -8,13 +8,15 @@ opts.ensure_installed = {
   "scss",
   "javascript",
   "typescript",
-  "javascriptreact",
-  "typescriptreact",
+  "tsx",
   "svelte",
   "python",
 }
 
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "master",
+  main = "nvim-treesitter.configs",
+  build = ":TSUpdate",
   opts = opts,
 }

@@ -24,6 +24,7 @@ return {
       "cssls",
       "pyright",
       "djlsp",
+      "marksman",
     }
     -- Global config
     vim.lsp.config("*", {
@@ -42,7 +43,7 @@ return {
       settings = {
         typescript = {
           tsserver = {
-            maxTsServerMemory = 4096, -- 🔥 huge perf boost
+            maxTsServerMemory = 8192, -- 🔥 huge perf boost
           },
         },
       },
@@ -52,7 +53,6 @@ return {
         "typescript",
         "javascriptreact",
         "typescriptreact",
-        "vue",
       },
     })
 
