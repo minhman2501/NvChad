@@ -7,7 +7,7 @@ return {
       name = "workspace_info",
       hooks = {
         finder_refresh_post = function(finder)
-          if finder.opts.kind == "floating" then
+          if finder.opts.kind == "floating" and finder.win_id and vim.api.nvim_win_is_valid(finder.win_id) then
             local path = vim.fn.strtrans(vim.fn.fnamemodify(finder.state.pseudo_root_path, ":~"))
             vim.api.nvim_win_set_config(finder.win_id, { title = " " .. path .. " " })
           end
@@ -136,6 +136,16 @@ return {
   end,
   opts = {
     kind = "floating",
+    mappings = {
+      n = {
+        ["<C-S>"] = {
+          action = function()
+            vim.cmd.write()
+          end,
+          desc = "Save Fyler changes",
+        },
+      },
+    },
     extensions = {
       git = {
         enabled = true,

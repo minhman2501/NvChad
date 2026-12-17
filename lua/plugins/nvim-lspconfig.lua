@@ -25,6 +25,7 @@ return {
       "pyright",
       "djlsp",
       "marksman",
+      "gopls",
     }
     -- Global config
     vim.lsp.config("*", {

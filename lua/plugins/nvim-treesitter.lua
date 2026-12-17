@@ -11,6 +11,10 @@ opts.ensure_installed = {
   "tsx",
   "svelte",
   "python",
+  "go",
+  "gomod",
+  "gosum",
+  "gowork",
 }
 
 return {
